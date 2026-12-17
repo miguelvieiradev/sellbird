@@ -8,6 +8,8 @@ services:
     # Supported on native Linux. Keep the dashboard's loopback-only bind.
     network_mode: host
     command: ["dashboard"]
+    environment:
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
     restart: unless-stopped
     init: true
     logging:
