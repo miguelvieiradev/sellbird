@@ -8,16 +8,6 @@ services:
     # Supported on native Linux. Keep the dashboard's loopback-only bind.
     network_mode: host
     command: ["dashboard"]
-    volumes:
-      # Mount the checkout directory, not individual config files: setup and
-      # training atomically replace files and create sellbird.local.yaml.
-      # Source, configuration, knowledge, and data therefore survive recreation.
-      # Sellbird reads .env itself; env_file would pin stale values at creation.
-      - type: bind
-        source: .
-        target: /app
-        bind:
-          create_host_path: false
     restart: unless-stopped
     init: true
     logging:
